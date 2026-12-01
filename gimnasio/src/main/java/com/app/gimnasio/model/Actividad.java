@@ -5,6 +5,8 @@ import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -27,6 +29,7 @@ public class Actividad {
     private String descripcion;
     @Column(name = "duracion_minutos", nullable = false)
     private Integer duracionMinutos;
+    @Enumerated(EnumType.STRING)
     @Column(name = "intensidad", nullable = false)
     private Intensidad intensidad;
     @OneToMany (mappedBy = "actividad")
